@@ -25,3 +25,6 @@ To keep iteration 2 manageable, we will first focus on rewriting Savant in Postg
 Scanner + bassist are replaced by diplomat. 
 
 This will be a much smarter scanner: connect to a system, do a very small scan, then talk to Savant, then do additional targeted scans as needed. This becomes the equivalent of a human poking around an OS to see what’s on it.
+
+## Savant-web
+Savant-web becomes a NodeJS based application only. We use it to talk to Savant using the Savant API.
