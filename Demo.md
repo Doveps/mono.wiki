@@ -6,7 +6,10 @@
 * calculate and show the Ansible change
 
 ## What does this need
-* scanner
+* command line: scanner
     * already written, outputs raw scan results to multiple text files
-* importer
+* web ui: importer
     * parser code already written, want to switch to Postgres
+    * all db access is via savant
+* web ui: "flavor" assignment
+* web ui: Ansible generator
