@@ -6,3 +6,4 @@
 # Meta
 * huboard integration: transitions post to slack channel
 * access for devs to upload video demos to Doveps channel
+* investigate GHE built-in management features, e.g. "projects"
