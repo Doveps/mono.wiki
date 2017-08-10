@@ -8,6 +8,7 @@
 * upload scan results via API, instead of reading them from disk
     * example savant/app/comparison.py, line 10
 * remove all other references to "/home/josiah" left over from PR 17
+* rework videos to support thumbnails
 * read postgres connection details from a config, instead of hard-coding
     * example savant/app/run_sql.py, line 6
 * add lint/style/PEP80 checkers, automatically tested via Travis CI
