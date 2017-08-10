@@ -5,6 +5,8 @@
     * first example is bassist/bassist/parser/log_file/debs_stdout.py
     * check all bassist files after that and move them
 * unit tests for all api calls, automatically tested via Travis CI
+* fix double import on comparison table
+    * https://www.youtube.com/watch?v=zZ8V6JZRCH8&t=948s
 * upload scan results via API, instead of reading them from disk
     * example savant/app/comparison.py, line 10
 * remove all other references to "/home/josiah" left over from PR 17
