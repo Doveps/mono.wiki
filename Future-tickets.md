@@ -1,5 +1,10 @@
 # Things we need to fix
 
+## demo https://youtu.be/OTnCkZGGW3k
+* import multiple files at once
+* compare multiple files at once
+* make it much faster
+
 ## mono/pull/17/files
 * deprecate all code in bassist; that logic needs to move to savant and be accessible via API instead
     * first example is bassist/bassist/parser/log_file/debs_stdout.py
