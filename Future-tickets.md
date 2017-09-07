@@ -1,5 +1,9 @@
 # Things we need to fix
 
+## Sep 6
+* dial back home whenever we apply a config
+    * can be as simple as just an email, to start with, or Slack
+
 ## Aug 27
 Ref: demo https://youtu.be/OTnCkZGGW3k
 * import multiple files at once
