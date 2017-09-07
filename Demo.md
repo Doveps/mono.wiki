@@ -17,3 +17,6 @@
     * all db access is via savant
 * web ui: "flavor" assignment
 * web ui: Ansible generator
+
+# Next-Gen Demo
+Also transition a static site
