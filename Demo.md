@@ -10,13 +10,16 @@
 * connect to the remote with browser
 
 ## What does this need
-* command line: scanner
+* **DONE** command line: scan a running system
     * already written, outputs raw scan results to multiple text files
-* web ui: importer
-    * parser code already written, want to switch to Postgres
-    * all db access is via savant
-* web ui: "flavor" assignment
-* web ui: Ansible generator
+* **DONE** API endpoint: assign flavor
+* **DONE** API endpoint: compare flavor, generate diffs
+* API endpoint: assign knowledge to diffs
+* API endpoint: generate Ansible
+    * uses assigned knowledge
+
+# Next-Gen Demo
+Also transition a static site: Ansibleweb ui generator
 
 # Next-Gen Demo
 Also transition a static site
