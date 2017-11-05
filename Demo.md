@@ -16,7 +16,8 @@
     * needs refactor
     * new DB design with relations
     * test on Travis using Docker
-    * missing log output
+    * add log output
+    * add README examples
 * API endpoint: compare flavor, generate diffs
     * needs refactor
     * see above: DB, Travis, log output
