@@ -12,8 +12,14 @@
 ## What does this need
 * **DONE** command line: scan a running system
     * already written, outputs raw scan results to multiple text files
-* **DONE** API endpoint: assign flavor
-* **DONE** API endpoint: compare flavor, generate diffs
+* API endpoint: assign flavor
+    * needs refactor
+    * new DB design with relations
+    * test on Travis using Docker
+    * missing log output
+* API endpoint: compare flavor, generate diffs
+    * needs refactor
+    * see above: DB, Travis, log output
 * API endpoint: assign knowledge to diffs
 * API endpoint: generate Ansible
     * uses assigned knowledge
