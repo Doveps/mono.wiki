@@ -13,13 +13,11 @@
 * **DONE** command line: scan a running system
     * already written, outputs raw scan results to multiple text files
 * API endpoint: assign flavor
-    * needs refactor
-    * new DB design with relations
     * test on Travis using Docker
     * add log output
     * add README examples
+    * review test coverage
 * API endpoint: compare flavor, generate diffs
-    * needs refactor
     * see above: DB, Travis, log output
 * API endpoint: assign knowledge to diffs
 * API endpoint: generate Ansible
