@@ -1,13 +1,77 @@
 # Basics
-Here is how you should be running and testing your code. Doing this in Docker ensures everyone can run it in the same way, and that we are testing the same way that Travis tests.
+Here is how you should be running and testing your code. You will be testing in Travis using only Docker and docker-compose. However locally you will be developing from a Python virtualenv.
+
+# Local Development
+
+## Clean environment
+```bash
+docker-compose down
+docker-compose build db
+```
+
+## Set up DB
 ```bash
 cd mono
-docker-compose up -d
-# hack
-# unfortunately, we have to rebuild, normally you would use volumes
-# example https://blog.docker.com/2016/07/live-debugging-docker/
-# need to get this working!
-docker-compose down savant
+docker-compose up -d db
+```
+
+## Set up virtualenv
+You should be in the `mono` directory
+
+```bash
+mkvirtualenv savant
+
+# if you haven't installed virtualenvwrapper, you will have to use virtualenv instead:
+# virtualenv ~/savant_venv
+# source ~/savant_venv/bin/activate
+
+python --version 2>&1 | cut -d . -f 1-2
+# Make sure this is 2.7! We don't support 3 yet
+
+cd savant
+pip install -r requirements.txt
+pip install -r ../bassist/requirements.txt
+pip install -e .
+pip install -e ../bassist/.
+
+cd ..
+```
+
+## Configure db
+You should still be in the `mono` directory
+```bash
+cp db_config_docker.json db_config.json
+```
+
+* edit `db_config.json`
+* look for the `"host"` line
+* change the `db` value
+    * on Linux: change this to `localhost`
+    * on other systems with `docker-machine`: run `docker-machine ip`, and change this to that command's output
+
+## Start savant
+```bash
+cd savant
+python run.py
+```
+
+## Develop
+You can now develop using the normal edit, reload, and test cycle.
+
+To test, run `python tests/test_basic.py`.
+
+# Testing Like Travis
+This is **OPTIONAL**. If you `git commit` and `git push`, Travis will test this for you. That may take longer though.
+
+## Verify Docker
+Ensure you have **exited** `python run.py`. You will start savant with Docker instead.
+```bash
+docker-compose down
 docker-compose build savant
-# run tests
+docker-compose up -d
+```
+
+## Testing
+```bash
+docker exec -it mono_savant_1 python tests/test_basic.py
 ```
