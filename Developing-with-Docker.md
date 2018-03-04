@@ -2,21 +2,25 @@
 Here is how you should be running and testing your code. You will be testing in Travis using only Docker and docker-compose. However locally you will be developing from a Python virtualenv.
 
 # Local Development
+Start in the `mono` directory.
 
 ## Clean environment
 ```bash
 docker-compose down
-docker-compose build db
 ```
 
 ## Set up DB
+You must update your db container to expose the Postgres port.
+* Edit `docker-compose.yml`
+* Find the `ports ... 5432:5432` lines (lines 17-18 in the file)
+* Un-comment the lines
+
 ```bash
-cd mono
+docker-compose build db
 docker-compose up -d db
 ```
 
 ## Set up virtualenv
-You should be in the `mono` directory
 
 ```bash
 mkvirtualenv savant
@@ -59,6 +63,8 @@ python run.py
 You can now develop using the normal edit, reload, and test cycle.
 
 To test, run `python tests/test_basic.py`.
+
+Make sure you do **NOT** commit the `ports` change in `docker-compose.yml`. This will break the Travis tests.
 
 # Testing Like Travis
 This is **OPTIONAL**. If you `git commit` and `git push`, Travis will test this for you. That may take longer though.
