@@ -73,5 +73,5 @@ docker-compose up -d
 
 ## Testing
 ```bash
-docker exec -it mono_savant_1 python tests/test_basic.py
+docker exec mono_savant_1 python tests/test_basic.py
 ```
