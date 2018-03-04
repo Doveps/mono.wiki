@@ -63,6 +63,13 @@ To test, run `python tests/test_basic.py`.
 # Testing Like Travis
 This is **OPTIONAL**. If you `git commit` and `git push`, Travis will test this for you. That may take longer though.
 
+## Clean
+When Travis starts a new build/test, it has access only to files that are committed to the git branch. That means when you create or change files locally without running `git add` on them, Travis won't have them. This might make Travis build savant differently than you did locally!
+
+* To see what you haven't committed: `git status`.
+* Decide what you want Travis to include, and `git add`/`git commit` it.
+* To temporarily move your local changes out of the way: `git stash -a`.
+
 ## Verify Docker
 Ensure you have **exited** `python run.py`. You will start savant with Docker instead.
 ```bash
