@@ -1,6 +1,7 @@
 # Scope
 A day of work could be any of:
 * A closed ticket without a PR (for instance a "report" ticket)
+    * If a PR is not ready after a day, make a ticket describing what was done, what is remaining, troubles encountered, and so forth.
 * A closed ticket with a merged PR
 * An open ticket with one or more days of work, with a merged PR
 
