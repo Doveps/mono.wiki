@@ -1,0 +1,28 @@
+# Scope
+A day of work could be any of:
+* A closed ticket without a PR (for instance a "report" ticket)
+* A closed ticket with a merged PR
+* An open ticket with one or more days of work, with a merged PR
+
+# Working without a ticket
+If there are no remaining tickets:
+* Briefly review the current state of the code and project
+* Compare this against what is needed for the demo; see https://github.com/Doveps/mono/wiki/Demo
+* Identify a task that you think you can complete in a day that will move us toward the demo. Examples:
+    * Write a test
+    * Add a feature
+    * Record a screen session demonstrating something new
+    * Make something more efficient or faster
+    * Make the code easier to read
+    * Add documentation
+    * Add examples to the documentation
+* Create a ticket to cover that task
+* Do the work
+* If there's a PR, submit the PR :)
+
+# Accepting PRs
+To help in reviewing PRs:
+* If it's a new feature or a bug fix:
+    * Has at least one additional test
+* Is passing Travis
+* Is passing Code Climate
