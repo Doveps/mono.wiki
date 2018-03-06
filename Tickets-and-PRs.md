@@ -9,8 +9,8 @@ If there are no remaining tickets:
 * Briefly review the current state of the code and project
 * Compare this against what is needed for the demo; see https://github.com/Doveps/mono/wiki/Demo
 * Identify a task that you think you can complete in a day that will move us toward the demo. Examples:
-    * Write a test
-    * Add a feature
+    * Write one or more tests
+    * Add one or more features
     * Record a screen session demonstrating something new
     * Make something more efficient or faster
     * Make the code easier to read
