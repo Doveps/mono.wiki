@@ -20,6 +20,16 @@ docker-compose build db
 docker-compose up -d db
 ```
 
+### Handling DB error
+If you see a message like:
+```
+ERROR: for mono_db_1  Cannot start service db: driver failed programming external connectivity on endpoint mono_db_1 (bb18c09e9334d94c737b012181d498ec2febc023472fff0080ee97a2d95ca736): Error starting userland proxy: listen tcp 0.0.0.0:5432: bind: address already in use
+```
+
+This means you already have PostgreSQL running. It's saying port 5432 is in use. You have to shut down your running PostgreSQL so that the container PostgreSQL can start.
+
+On Ubuntu, this could be as simple as `/etc/init.d/postgresql stop`. It depends on how you installed PostgreSQL.
+
 ## Set up virtualenv
 
 ```bash
