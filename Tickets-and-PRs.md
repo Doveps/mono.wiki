@@ -21,6 +21,11 @@ If there are no remaining tickets:
 * Do the work
 * If there's a PR, submit the PR :)
 
+# Large-scale found tasks
+* If a lead is available mention to them
+* If not, and the scope is around a day of work, go ahead and fix it or work on it
+* If not, and the scope is multiple days of work, wait for lead to confirm this direction before starting.
+
 # Accepting PRs
 To help in reviewing PRs:
 * If it's a new feature or a bug fix:
