@@ -20,6 +20,12 @@ docker-compose build db
 docker-compose up -d db
 ```
 
+### Viewing db output
+Since we started with `-d`, we didn't see all the nice logs. No problem, we can still view them:
+```
+docker-compose logs db
+```
+
 ### Handling DB error
 If you see a message like:
 ```
@@ -29,6 +35,60 @@ ERROR: for mono_db_1  Cannot start service db: driver failed programming externa
 This means you already have PostgreSQL running. It's saying port 5432 is in use. You have to shut down your running PostgreSQL so that the container PostgreSQL can start.
 
 On Ubuntu, this could be as simple as `/etc/init.d/postgresql stop`. It depends on how you installed PostgreSQL.
+
+### Exploring DB from command line
+The easiest way to use the command line client is from directly in the db container. Use the `postgres` user:
+```
+docker exec -it mono_db_1 psql -U postgres
+```
+
+If you have the the postgres command line client installed, you can also use that with host name `localhost`.
+
+Here is an example of connecting, showing the databases, connecting to a database, showing tables, and viewing rows:
+```
+postgres=# \l
+                                 List of databases
+   Name    |  Owner   | Encoding |  Collate   |   Ctype    |   Access privileges
+-----------+----------+----------+------------+------------+-----------------------
+ doveps    | postgres | UTF8     | en_US.utf8 | en_US.utf8 |
+ postgres  | postgres | UTF8     | en_US.utf8 | en_US.utf8 |
+ template0 | postgres | UTF8     | en_US.utf8 | en_US.utf8 | =c/postgres          +
+           |          |          |            |            | postgres=CTc/postgres
+ template1 | postgres | UTF8     | en_US.utf8 | en_US.utf8 | =c/postgres          +
+           |          |          |            |            | postgres=CTc/postgres
+(4 rows)
+
+postgres=# \c doveps
+You are now connected to database "doveps" as user "postgres".
+doveps=# \dt
+              List of relations
+ Schema |      Name       | Type  |  Owner
+--------+-----------------+-------+----------
+ public | debs            | table | postgres
+ public | debs2           | table | postgres
+ public | groups          | table | postgres
+ public | groups2         | table | postgres
+ public | knowledge       | table | postgres
+ public | knowledgedebs   | table | postgres
+ public | knowledgegroups | table | postgres
+ public | knowledgeshadow | table | postgres
+ public | knowledgeusers  | table | postgres
+ public | scan            | table | postgres
+ public | scandebs        | table | postgres
+ public | scangroups      | table | postgres
+ public | scanshadow      | table | postgres
+ public | scanusers       | table | postgres
+ public | shadow          | table | postgres
+ public | shadow2         | table | postgres
+ public | users           | table | postgres
+ public | users2          | table | postgres
+(18 rows)
+
+doveps=# select * from users;
+ id | username | password | uid | gid | description | user_path | shell
+----+----------+----------+-----+-----+-------------+-----------+-------
+(0 rows)
+```
 
 ## Set up virtualenv
 
